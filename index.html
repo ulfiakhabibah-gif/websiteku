@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Semangat ya 💗</title>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffe4ec, #fff0f5);
+      text-align: center;
+      font-family: "Comic Sans MS", cursive;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      animation: fade 1s;
+    }
+
+    button {
+      background-color: #ff8fab;
+      border: none;
+      padding: 15px 25px;
+      font-size: 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.2) rotate(5deg);
+      background-color: #ff4d6d;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: pink;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="text">Klik aku dong fans🥺💗</h1>
+<button onclick="nextStep()">Klik di sini ✨</button>
+
+<script>
+let step = 0;
+
+function nextStep() {
+  step++;
+
+  if(step == 1) {
+    document.getElementById("text").innerHTML = "ih gemes deh kamu klik 😆";
+  }
+  else if(step == 2) {
+    document.getElementById("text").innerHTML = "klik lagi yaaa fans 👉👈";
+  }
+  else if(step == 3) {
+    document.getElementById("text").innerHTML = "dikit lagi 💖✨";
+  }
+  else {
+    document.getElementById("text").innerHTML =
+    "SEMANGAT YA 💗<br>Terima kasih sudah bertahan hari ini salam dari ulpi yang baik hati manis imut dan lucuee🥺✨";
+  }
+}
+
+// animasi hati jatuh 💗
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
